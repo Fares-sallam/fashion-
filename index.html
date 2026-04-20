@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FASHION | Luxury E-Commerce</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --lux-black: #0a0a0a;
+            --lux-dark: #1c1c1c;
+            --lux-gray: #8a8a8a;
+            --lux-light: #fdfdfd;
+            --lux-accent: #c5a059;
+            --font-ar: 'Tajawal', sans-serif;
+            --font-en: 'Playfair Display', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-ar); background-color: var(--lux-light); color: var(--lux-black); overflow-x: hidden; transition: font-family 0.3s; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        button { border: none; background: none; cursor: pointer; font-family: inherit; }
+        ul { list-style: none; }
+
+        /* ================= الشريط العلوي والهيدر ================= */
+        .top-bar { background: var(--lux-black); color: white; text-align: center; padding: 8px; font-size: 13px; letter-spacing: 1px; z-index: 60; position: relative; transition: all 0.4s ease; }
+        
+        .header { position: absolute; top: 35px; width: 100%; z-index: 50; padding: 25px 50px; display: flex; justify-content: space-between; align-items: center; transition: 0.4s ease; color: white; }
+        .header.scrolled { position: fixed; top: 0; background: rgba(253, 253, 253, 0.98); backdrop-filter: blur(10px); color: var(--lux-black); border-bottom: 1px solid rgba(0,0,0,0.05); padding: 15px 50px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+
+        .nav-links { display: flex; gap: 35px; font-size: 15px; font-weight: 500; }
+        .nav-links a { position: relative; padding-bottom: 5px; }
+        .nav-links a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; right: 0; background-color: var(--lux-accent); transition: width 0.3s ease; }
+        .nav-links a:hover::after { width: 100%; }
+        html[dir="ltr"] .nav-links a::after { right: auto; left: 0; }
+        .nav-links a:hover { color: var(--lux-accent); }
+
+        .logo { font-family: var(--font-en); font-size: 34px; letter-spacing: 6px; text-transform: uppercase; font-weight: 700; position: absolute; left: 50%; transform: translateX(-50%); }
+        
+        .icons { display: flex; gap: 25px; align-items: center; }
+        .icons button { color: inherit; font-size: 18px; transition: 0.3s; position: relative; }
+        .icons button:hover { color: var(--lux-accent); transform: translateY(-2px); }
+        
+        .cart-badge { position: absolute; top: -8px; right: -8px; background: var(--lux-black); color: white; width: 16px; height: 16px; border-radius: 50%; font-size: 10px; display: flex; justify-content: center; align-items: center; transition: 0.3s; font-weight: bold; border: 1px solid white; }
+        html[dir="ltr"] .cart-badge { right: auto; left: -8px; }
+        .header.scrolled .cart-badge { background: var(--lux-accent); }
+        .cart-badge.bounce { transform: scale(1.5); background: var(--lux-accent); }
+
+        /* ================= واجهة المتجر (Hero) ================= */
+        .hero { height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; color: white; background-color: #333; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 2; }
+        .hero-content { position: relative; z-index: 3; margin-top: 50px; }
+        .hero-content p { font-size: 15px; letter-spacing: 4px; margin-bottom: 20px; opacity: 0.9; text-transform: uppercase; }
+        .hero-content h1 { font-family: 'Amiri', serif; font-size: 75px; line-height: 1.2; margin-bottom: 35px; text-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+        html[dir="ltr"] .hero-content h1 { font-family: var(--font-en); }
+        .hero-btn { border: 1px solid white; padding: 15px 45px; color: white; text-transform: uppercase; letter-spacing: 3px; font-size: 14px; transition: 0.4s; display: inline-block; background: transparent; backdrop-filter: blur(2px); }
+        .hero-btn:hover { background: white; color: var(--lux-black); transform: translateY(-3px); }
+
+        /* ================= شبكة المنتجات ================= */
+        .products { padding: 100px 50px; max-width: 1300px; margin: 0 auto; }
+        .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .products-header h2 { font-family: 'Amiri', serif; font-size: 36px; }
+        html[dir="ltr"] .products-header h2 { font-family: var(--font-en); }
+        .products-header a { font-size: 14px; color: var(--lux-gray); transition: 0.3s; }
+        .products-header a:hover { color: var(--lux-black); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+        .card { cursor: pointer; }
+        .card-img-wrapper { position: relative; overflow: hidden; aspect-ratio: 3/4; background: #f5f5f5; margin-bottom: 20px; }
+        .card img { width: 100%; height: 100%; object-fit: cover; transition: 0.8s ease; }
+        .card:hover img { transform: scale(1.08); }
+        .card-btn { position: absolute; bottom: 0; left: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(5px); color: var(--lux-black); padding: 18px 0; font-size: 14px; letter-spacing: 1px; transform: translateY(100%); transition: 0.4s ease; text-align: center; }
+        .card:hover .card-btn { transform: translateY(0); }
+        .card-btn:hover { background: var(--lux-black); color: white; }
+        .card-info { text-align: center; }
+        .card-info h3 { font-size: 16px; font-weight: 500; margin-bottom: 5px; transition: 0.3s; }
+        .card:hover .card-info h3 { color: var(--lux-accent); }
+        .card-info span { display: block; color: var(--lux-gray); font-size: 13px; margin-bottom: 8px; }
+        .card-info .price { font-family: var(--font-en); font-size: 18px; color: var(--lux-black); font-weight: bold; }
+
+        /* ================= الفوتر ================= */
+        .footer { background-color: var(--lux-black); color: white; padding: 80px 50px 20px; font-family: var(--font-ar); }
+        .footer-content { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 60px; }
+        .footer-logo { font-family: var(--font-en); font-size: 30px; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; display: block; }
+        .footer-desc { color: var(--lux-gray); font-size: 14px; line-height: 1.8; margin-bottom: 25px; }
+        .social-icons { display: flex; gap: 15px; }
+        .social-icons a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; color: white; transition: 0.3s; }
+        .social-icons a:hover { background: white; color: var(--lux-black); border-color: white; }
+        .footer-col h4 { font-family: 'Amiri', serif; font-size: 20px; margin-bottom: 25px; color: white; }
+        html[dir="ltr"] .footer-col h4 { font-family: var(--font-en); }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--lux-gray); font-size: 14px; transition: 0.3s; }
+        .footer-links a:hover { color: var(--lux-accent); padding-right: 5px; }
+        .newsletter-form { display: flex; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 10px; margin-top: 20px; }
+        .newsletter-form input { background: transparent; border: none; color: white; width: 100%; outline: none; font-size: 14px; font-family: inherit; }
+        .newsletter-form button { color: white; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; transition: 0.3s; }
+        .newsletter-form button:hover { color: var(--lux-accent); }
+        .footer-bottom { max-width: 1300px; margin: 0 auto; text-align: center; padding-top: 20px; color: var(--lux-gray); font-size: 13px; }
+
+        /* ================= القوائم المنزلقة (Drawers) والنوافذ ================= */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 100; visibility: hidden; opacity: 0; transition: 0.4s; }
+        .modal-overlay.active { visibility: visible; opacity: 1; }
+
+        .drawer { position: fixed; top: 0; width: 420px; height: 100%; background: white; z-index: 101; transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1); padding: 40px; display: flex; flex-direction: column; box-shadow: 0 0 30px rgba(0,0,0,0.1); }
+        .drawer-rtl { right: -420px; }
+        .drawer-rtl.active { right: 0; }
+        .drawer-ltr { left: -420px; }
+        .drawer-ltr.active { left: 0; }
+        
+        .drawer-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .drawer-header h2 { font-family: 'Amiri', serif; font-size: 28px; }
+        html[dir="ltr"] .drawer-header h2 { font-family: var(--font-en); }
+        .close-drawer { font-size: 30px; color: var(--lux-gray); cursor: pointer; }
+        .close-drawer:hover { color: var(--lux-black); }
+
+        .drawer input { width: 100%; border: none; border-bottom: 1px solid #ccc; padding: 15px 0; margin-bottom: 25px; outline: none; font-size: 16px; }
+        .drawer input:focus { border-bottom-color: var(--lux-black); }
+        .auth-btn { width: 100%; background: var(--lux-black); color: white; padding: 15px; text-transform: uppercase; letter-spacing: 2px; margin-top: 10px; transition: 0.3s; font-weight: bold; }
+        .auth-btn:hover { background: var(--lux-accent); }
+
+        .cart-items { flex: 1; overflow-y: auto; padding-right: 5px; }
+        .cart-item { display: flex; gap: 15px; margin-bottom: 20px; align-items: center; border-bottom: 1px dotted #eee; padding-bottom: 15px; }
+        .cart-item img { width: 70px; height: 90px; object-fit: cover; border-radius: 4px; }
+        .cart-item-info h4 { font-size: 15px; margin-bottom: 5px; }
+        .cart-item-info p { color: var(--lux-accent); font-weight: bold; }
+        .drawer-footer { border-top: 1px solid #eee; padding-top: 25px; margin-top: 20px; }
+        .total-box { display: flex; justify-content: space-between; font-size: 20px; font-weight: bold; margin-bottom: 25px; }
+
+        .search-modal { background: rgba(255,255,255,0.95); display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .search-modal input { width: 80%; max-width: 800px; font-size: 40px; border: none; border-bottom: 2px solid var(--lux-black); background: transparent; text-align: center; padding: 20px; outline: none; font-family: 'Amiri', serif; }
+
+        .product-modal-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.9); width: 90%; max-width: 1000px; background: white; display: flex; transition: 0.4s ease; opacity: 0; max-height: 90vh; overflow-y: auto; z-index: 102; }
+        .modal-overlay.active .product-modal-content { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        .pm-img { width: 50%; background: #f0f0f0; }
+        .pm-img img { width: 100%; height: 100%; object-fit: cover; }
+        .pm-details { width: 50%; padding: 50px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+        .pm-category { color: var(--lux-gray); font-size: 13px; margin-bottom: 10px; }
+        .pm-title { font-family: 'Amiri', serif; font-size: 32px; margin-bottom: 15px; }
+        html[dir="ltr"] .pm-title { font-family: var(--font-en); }
+        .pm-price { font-size: 24px; color: var(--lux-accent); margin-bottom: 30px; font-family: var(--font-en); font-weight: bold; }
+        .sizes { display: flex; gap: 10px; margin-bottom: 30px; }
+        .size-btn { width: 45px; height: 45px; border: 1px solid #ddd; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+        .size-btn:hover { border-color: var(--lux-black); }
+        .size-btn.selected { background: var(--lux-black); color: white; border-color: var(--lux-black); }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar" id="topBar" data-tr="top_bar">شحن مجاني لجميع الطلبات التي تتجاوز 2000 ج.م - تسوق الآن</div>
+
+    <header class="header" id="mainHeader">
+        <nav class="nav-links">
+            <a href="#" data-tr="women">النساء</a>
+            <a href="#" data-tr="men">الرجال</a>
+            <a href="#" data-tr="kids">الأطفال</a>
+        </nav>
+        <div class="logo">Fashion</div>
+        <div class="icons">
+            <button id="langBtn" onclick="toggleLang()" style="font-family: var(--font-en); font-size: 14px; letter-spacing: 1px;">EN</button>
+            <button title="Search" onclick="toggleSearch()"><i class="fas fa-search"></i></button>
+            <button title="Track Order" onclick="alert('خدمة تتبع الطلب ستكون متاحة قريباً')"><i class="fas fa-truck"></i></button>
+            <button title="Account" onclick="toggleDrawer('authDrawer')"><i class="fas fa-user"></i></button>
+            <button title="Cart" class="cart-btn" onclick="toggleDrawer('cartDrawer')">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-badge" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80" class="hero-bg" alt="Hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <p data-tr="hero_sub">تشكيلة الموسم الجديد</p>
+            <h1 data-tr="hero_title">أناقة بلا<br>قيود</h1>
+            <a href="#products" class="hero-btn" data-tr="shop_now">اكتشف التشكيلة</a>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="products-header">
+            <h2 data-tr="latest">أحدث الإصدارات</h2>
+            <a href="#"><span data-tr="view_all">عرض الكل</span> <i class="fas fa-arrow-left" style="margin-right: 5px;"></i></a>
+        </div>
+        <div class="grid">
+            <div class="card" onclick="openProduct('فستان حرير كلاسيكي', 'Classic Silk Dress', 'حريمي', 'Women', '3200', 'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&q=80')">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&q=80" alt="Product 1">
+                    <div class="card-btn" data-tr="quick_add">عرض التفاصيل</div>
+                </div>
+                <div class="card-info">
+                    <h3 class="prod-title" data-ar="فستان حرير كلاسيكي" data-en="Classic Silk Dress">فستان حرير كلاسيكي</h3>
+                    <span class="prod-cat" data-ar="حريمي" data-en="Women">حريمي</span>
+                    <div class="price">3,200 <span data-tr="currency">ج.م</span></div>
+                </div>
+            </div>
+            <div class="card" onclick="openProduct('بذلة رسمية بقطعتين', 'Two-Piece Suit', 'رجالي', 'Men', '5500', 'https://images.unsplash.com/photo-1507680434267-dbd304059ee1?auto=format&fit=crop&q=80')">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1507680434267-dbd304059ee1?auto=format&fit=crop&q=80" alt="Product 2">
+                    <div class="card-btn" data-tr="quick_add">عرض التفاصيل</div>
+                </div>
+                <div class="card-info">
+                    <h3 class="prod-title" data-ar="بذلة رسمية بقطعتين" data-en="Two-Piece Suit">بذلة رسمية بقطعتين</h3>
+                    <span class="prod-cat" data-ar="رجالي" data-en="Men">رجالي</span>
+                    <div class="price">5,500 <span data-tr="currency">ج.م</span></div>
+                </div>
+            </div>
+            <div class="card" onclick="openProduct('حقيبة يد جلد طبيعي', 'Genuine Leather Bag', 'إكسسوارات', 'Accessories', '1850', 'https://images.unsplash.com/photo-1434389678232-04ce6eba137b?auto=format&fit=crop&q=80')">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1434389678232-04ce6eba137b?auto=format&fit=crop&q=80" alt="Product 3">
+                    <div class="card-btn" data-tr="quick_add">عرض التفاصيل</div>
+                </div>
+                <div class="card-info">
+                    <h3 class="prod-title" data-ar="حقيبة يد جلد طبيعي" data-en="Genuine Leather Bag">حقيبة يد جلد طبيعي</h3>
+                    <span class="prod-cat" data-ar="إكسسوارات" data-en="Accessories">إكسسوارات</span>
+                    <div class="price">1,850 <span data-tr="currency">ج.م</span></div>
+                </div>
+            </div>
+            <div class="card" onclick="openProduct('معطف شتوي فاخر', 'Luxury Winter Coat', 'رجالي', 'Men', '4100', 'https://images.unsplash.com/photo-1596870230751-eb104f14eec1?auto=format&fit=crop&q=80')">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1596870230751-eb104f14eec1?auto=format&fit=crop&q=80" alt="Product 4">
+                    <div class="card-btn" data-tr="quick_add">عرض التفاصيل</div>
+                </div>
+                <div class="card-info">
+                    <h3 class="prod-title" data-ar="معطف شتوي فاخر" data-en="Luxury Winter Coat">معطف شتوي فاخر</h3>
+                    <span class="prod-cat" data-ar="رجالي" data-en="Men">رجالي</span>
+                    <div class="price">4,100 <span data-tr="currency">ج.م</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="#" class="footer-logo">Fashion</a>
+                <p class="footer-desc" data-tr="footer_desc">نؤمن بأن الرقي يتحدث عن نفسه. نصمم قطعنا لتجمع بين الفخامة والراحة المطلقة لتقديم تجربة تسوق استثنائية تناسب ذوقك الرفيع.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 data-tr="quick_links">روابط سريعة</h4>
+                <ul class="footer-links">
+                    <li><a href="#" data-tr="women">النساء</a></li>
+                    <li><a href="#" data-tr="men">الرجال</a></li>
+                    <li><a href="#" data-tr="kids">الأطفال</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-tr="customer_service">خدمة العملاء</h4>
+                <ul class="footer-links">
+                    <li><a href="#" data-tr="track_order">تتبع الطلب</a></li>
+                    <li><a href="#" data-tr="shipping">الشحن والتوصيل</a></li>
+                    <li><a href="#" data-tr="returns">سياسة الاسترجاع</a></li>
+                    <li><a href="#" data-tr="faq">الأسئلة الشائعة</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 data-tr="newsletter">النشرة البريدية</h4>
+                <p class="footer-desc" data-tr="newsletter_desc" style="margin-bottom: 10px;">اشترك ليصلك أحدث الإصدارات والعروض الحصرية.</p>
+                <form class="newsletter-form">
+                    <input type="email" data-tr-ph="email_ph" placeholder="البريد الإلكتروني" required>
+                    <button type="submit" data-tr="subscribe">اشتراك</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span data-tr="footer_copy">2026 Fashion Luxury E-commerce. جميع الحقوق محفوظة.</span>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="mainOverlay" onclick="closeAllDrawers()"></div>
+
+    <div class="modal-overlay search-modal" id="searchOverlay">
+        <div class="close-btn" style="position:absolute; top:30px; right:40px;" onclick="toggleSearch()">&times;</div>
+        <input type="text" data-tr-ph="search_ph" placeholder="ابحث عن أناقتك...">
+    </div>
+
+    <div class="drawer drawer-rtl" id="cartDrawer">
+        <div class="drawer-header">
+            <h2 data-tr="cart_title">حقيبة التسوق</h2>
+            <span class="close-drawer" onclick="closeAllDrawers()">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItemsList">
+            <p id="emptyCartMsg" data-tr="empty_cart" style="text-align:center; color:gray; margin-top:50px;">حقيبتك فارغة حالياً</p>
+        </div>
+        <div class="drawer-footer">
+            <div class="total-box">
+                <span data-tr="total_label">الإجمالي:</span>
+                <div><span id="cartTotal">0</span> <span data-tr="currency">ج.م</span></div>
+            </div>
+            <button class="auth-btn" data-tr="checkout_btn">إتمام الشراء</button>
+        </div>
+    </div>
+
+    <div class="drawer drawer-rtl" id="authDrawer">
+        <div class="drawer-header">
+            <h2 id="authTitle" data-tr="auth_title">تسجيل الدخول</h2>
+            <span class="close-drawer" onclick="closeAllDrawers()">&times;</span>
+        </div>
+        <input type="email" data-tr-ph="email_ph" placeholder="البريد الإلكتروني">
+        <input type="password" data-tr-ph="pass_ph" placeholder="كلمة المرور">
+        <button class="auth-btn" data-tr="login_btn">دخول</button>
+        <p style="text-align: center; margin-top: 20px; font-size: 14px; color: var(--lux-gray);">
+            <span data-tr="no_account">ليس لديك حساب؟</span> 
+            <span style="color: var(--lux-black); cursor: pointer; text-decoration: underline;" onclick="switchAuth()" data-tr="create_account">إنشاء حساب</span>
+        </p>
+    </div>
+
+    <div class="modal-overlay" id="productModal">
+        <div style="position: absolute; width:100%; height:100%;" onclick="closeProduct()"></div>
+        <div class="product-modal-content">
+            <div class="close-btn" style="position:absolute; top:20px; right:20px; z-index: 10; background: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 25px; box-shadow: 0 0 10px rgba(0,0,0,0.1); cursor:pointer;" onclick="closeProduct()">&times;</div>
+            <div class="pm-img"><img id="pmImg" src="" alt="Product"></div>
+            <div class="pm-details">
+                <span class="pm-category" id="pmCategory">القسم</span>
+                <h2 class="pm-title" id="pmTitle">اسم المنتج</h2>
+                <div class="pm-price"><span id="pmPrice">0</span> <span data-tr="currency">ج.م</span></div>
+                <p data-tr="prod_desc" style="color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 25px;">تصميم حصري يجمع بين الفخامة والراحة. تم اختيار أجود أنواع الخامات بعناية فائقة لتناسب ذوقك الرفيع في كل الأوقات.</p>
+                <div class="sizes">
+                    <button class="size-btn">S</button>
+                    <button class="size-btn selected">M</button>
+                    <button class="size-btn">L</button>
+                    <button class="size-btn">XL</button>
+                </div>
+                <button class="auth-btn" id="modalAddToCartBtn" data-tr="add_to_cart">إضافة إلى الحقيبة</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= قاموس الترجمة (i18n) =================
+        const translations = {
+            ar: {
+                top_bar: "شحن مجاني لجميع الطلبات التي تتجاوز 2000 ج.م - تسوق الآن",
+                women: "النساء", men: "الرجال", kids: "الأطفال",
+                hero_sub: "تشكيلة الموسم الجديد", hero_title: "أناقة بلا<br>قيود", shop_now: "اكتشف التشكيلة",
+                latest: "أحدث الإصدارات", view_all: "عرض الكل", quick_add: "عرض التفاصيل", currency: "ج.م",
+                footer_desc: "نؤمن بأن الرقي يتحدث عن نفسه. نصمم قطعنا لتجمع بين الفخامة والراحة المطلقة لتقديم تجربة تسوق استثنائية تناسب ذوقك الرفيع.",
+                quick_links: "روابط سريعة", customer_service: "خدمة العملاء", track_order: "تتبع الطلب", shipping: "الشحن والتوصيل", returns: "سياسة الاسترجاع", faq: "الأسئلة الشائعة",
+                newsletter: "النشرة البريدية", newsletter_desc: "اشترك ليصلك أحدث الإصدارات والعروض الحصرية.", subscribe: "اشتراك", footer_copy: "2026 Fashion Luxury E-commerce. جميع الحقوق محفوظة.",
+                search_ph: "ابحث عن أناقتك...",
+                cart_title: "حقيبة التسوق", empty_cart: "حقيبتك فارغة حالياً", total_label: "الإجمالي:", checkout_btn: "إتمام الشراء",
+                auth_title: "تسجيل الدخول", email_ph: "البريد الإلكتروني", pass_ph: "كلمة المرور", login_btn: "دخول", no_account: "ليس لديك حساب؟", create_account: "إنشاء حساب",
+                prod_desc: "تصميم حصري يجمع بين الفخامة والراحة. تم اختيار أجود أنواع الخامات بعناية فائقة لتناسب ذوقك الرفيع في كل الأوقات.", add_to_cart: "إضافة إلى الحقيبة"
+            },
+            en: {
+                top_bar: "Free shipping on orders over 2000 EGP - Shop Now",
+                women: "Women", men: "Men", kids: "Kids",
+                hero_sub: "NEW SEASON COLLECTION", hero_title: "Elegance Without<br>Limits", shop_now: "Discover Collection",
+                latest: "Latest Arrivals", view_all: "View All", quick_add: "View Details", currency: "EGP",
+                footer_desc: "We believe that elegance speaks for itself. Our pieces are designed to combine absolute luxury and comfort to offer an exceptional shopping experience.",
+                quick_links: "Quick Links", customer_service: "Customer Service", track_order: "Track Order", shipping: "Shipping & Delivery", returns: "Return Policy", faq: "FAQ",
+                newsletter: "Newsletter", newsletter_desc: "Subscribe to receive latest releases and exclusive offers.", subscribe: "Subscribe", footer_copy: "2026 Fashion Luxury E-commerce. All rights reserved.",
+                search_ph: "Search your style...",
+                cart_title: "Shopping Cart", empty_cart: "Your cart is currently empty", total_label: "Total:", checkout_btn: "Checkout",
+                auth_title: "Sign In", email_ph: "Email Address", pass_ph: "Password", login_btn: "Login", no_account: "Don't have an account?", create_account: "Create Account",
+                prod_desc: "An exclusive design combining luxury and comfort. The finest materials have been carefully selected to suit your refined taste.", add_to_cart: "Add to Bag"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLang() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+            document.getElementById('langBtn').innerText = currentLang === 'ar' ? 'EN' : 'AR';
+            
+            document.querySelectorAll('[data-tr]').forEach(el => {
+                const key = el.getAttribute('data-tr');
+                if (translations[currentLang][key]) el.innerHTML = translations[currentLang][key];
+            });
+
+            document.querySelectorAll('[data-tr-ph]').forEach(el => {
+                const key = el.getAttribute('data-tr-ph');
+                if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
+            });
+
+            document.querySelectorAll('.prod-title, .prod-cat').forEach(el => {
+                el.innerText = currentLang === 'ar' ? el.getAttribute('data-ar') : el.getAttribute('data-en');
+            });
+
+            document.querySelectorAll('.drawer').forEach(drawer => {
+                if (currentLang === 'en') {
+                    drawer.classList.remove('drawer-rtl');
+                    drawer.classList.add('drawer-ltr');
+                } else {
+                    drawer.classList.remove('drawer-ltr');
+                    drawer.classList.add('drawer-rtl');
+                }
+            });
+            updateCartUI();
+        }
+
+        // ================= التفاعلات =================
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            const topBar = document.getElementById('topBar');
+            if(window.scrollY > 50) {
+                header.classList.add('scrolled');
+                topBar.style.marginTop = `-${topBar.offsetHeight}px`;
+            } else {
+                header.classList.remove('scrolled');
+                topBar.style.marginTop = '0';
+            }
+        });
+
+        function toggleSearch() {
+            document.getElementById('searchOverlay').classList.toggle('active');
+            document.body.style.overflow = document.getElementById('searchOverlay').classList.contains('active') ? 'hidden' : 'auto';
+        }
+
+        function toggleDrawer(id) {
+            closeAllDrawers();
+            document.getElementById(id).classList.add('active');
+            document.getElementById('mainOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAllDrawers() {
+            document.querySelectorAll('.drawer').forEach(d => d.classList.remove('active'));
+            document.getElementById('mainOverlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchAuth() {
+            const isLogin = document.getElementById('authTitle').getAttribute('data-tr') === 'auth_title';
+            document.getElementById('authTitle').setAttribute('data-tr', isLogin ? 'create_account' : 'auth_title');
+            document.getElementById('authTitle').innerText = translations[currentLang][isLogin ? 'create_account' : 'auth_title'];
+        }
+
+        // ================= نافذة المنتج والسلة =================
+        let currentProductData = {};
+
+        function openProduct(nameAr, nameEn, catAr, catEn, price, img) {
+            // حفظ بيانات المنتج الحالي لزر الإضافة للسلة
+            currentProductData = { nameAr, nameEn, price, img };
+
+            document.getElementById('pmTitle').innerText = currentLang === 'ar' ? nameAr : nameEn;
+            document.getElementById('pmCategory').innerText = currentLang === 'ar' ? catAr : catEn;
+            document.getElementById('pmPrice').innerText = Number(price).toLocaleString();
+            document.getElementById('pmImg').src = img;
+            
+            document.getElementById('productModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProduct() {
+            document.getElementById('productModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // اختيار المقاس
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // السلة الحقيقية
+        let cart = [];
+        
+        // زر الإضافة داخل نافذة المنتج
+        document.getElementById('modalAddToCartBtn').addEventListener('click', () => {
+            cart.push(currentProductData);
+            updateCartUI();
+            closeProduct();
+            toggleDrawer('cartDrawer');
+        });
+
+        function updateCartUI() {
+            const list = document.getElementById('cartItemsList');
+            const countBadge = document.getElementById('cartCount');
+            const totalText = document.getElementById('cartTotal');
+            const emptyMsg = document.getElementById('emptyCartMsg');
+            const currencyText = translations[currentLang]['currency'];
+
+            countBadge.innerText = cart.length;
+            
+            if(cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                list.innerHTML = '';
+                totalText.innerText = '0';
+            } else {
+                emptyMsg.style.display = 'none';
+                list.innerHTML = cart.map(item => {
+                    const itemName = currentLang === 'ar' ? item.nameAr : item.nameEn;
+                    return `
+                    <div class="cart-item">
+                        <img src="${item.img}">
+                        <div class="cart-item-info">
+                            <h4>${itemName}</h4>
+                            <p>${Number(item.price).toLocaleString()} ${currencyText}</p>
+                        </div>
+                    </div>
+                `}).join('');
+                
+                const total = cart.reduce((sum, item) => sum + parseInt(item.price), 0);
+                totalText.innerText = total.toLocaleString();
+            }
+
+            countBadge.classList.add('bounce');
+            setTimeout(() => countBadge.classList.remove('bounce'), 300);
+        }
+    </script>
+</body>
+</html>
